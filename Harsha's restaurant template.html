@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harsha's restaurant template</title>
+<meta name="claude:search" content="A simple one-page restaurant website template with a hero banner, a filterable menu, an about section, a table reservation form and a footer with opening hours. Built with plain HTML, CSS and JavaScript. Looks like a basic Italian bistro landing page.">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #fffaf3;
+  --card: #ffffff;
+  --text: #2b2118;
+  --accent: #b5452b;
+  --muted: #7a6c5f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1612;
+    --card: #2a221c;
+    --text: #f3e9dc;
+    --accent: #e0714f;
+    --muted: #b3a595;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1612;
+  --card: #2a221c;
+  --text: #f3e9dc;
+  --accent: #e0714f;
+  --muted: #b3a595;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+body { margin: 0; font-family: Georgia, serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+nav { background: var(--card); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--muted); }
+nav h2 { margin: 0; color: var(--accent); }
+nav a { color: var(--text); text-decoration: none; margin-left: 18px; }
+nav a:hover { color: var(--accent); }
+
+.hero { text-align: center; padding: 90px 20px; background: var(--accent); color: white; }
+.hero h1 { font-size: 42px; margin: 0 0 10px 0; }
+.hero p { font-size: 18px; margin-bottom: 25px; }
+.btn { background: white; color: #b5452b; padding: 12px 26px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; text-decoration: none; }
+
+section { max-width: 900px; margin: 0 auto; padding: 50px 20px; }
+section h2 { text-align: center; color: var(--accent); font-size: 30px; }
+
+.filters { text-align: center; margin-bottom: 25px; }
+.filters button { padding: 8px 16px; margin: 3px; border: 1px solid var(--accent); background: transparent; color: var(--text); border-radius: 20px; cursor: pointer; }
+.filters button.active { background: var(--accent); color: white; }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.dish { background: var(--card); padding: 18px; border-radius: 8px; border: 1px solid var(--muted); }
+.dish .icon { font-size: 36px; }
+.dish h3 { margin: 8px 0 4px; }
+.dish p { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.price { color: var(--accent); font-weight: bold; }
+
+.about { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+.about .pic { font-size: 110px; flex: 1; text-align: center; min-width: 150px }
+.about .words { flex: 2; min-width: 250px; }
+
+form { background: var(--card); padding: 25px; border-radius: 8px; max-width: 420px; margin: 0 auto; border: 1px solid var(--muted); }
+form label { display: block; margin-top: 12px; }
+form input, form select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; font-size: 15px; }
+form button { margin-top: 18px; width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+#msg { margin-top: 15px; text-align: center; font-weight: bold; }
+
+footer { text-align: center; padding: 30px 20px; background: var(--card); color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>Harsha's restaurant template</h2>
+  <div>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#reserve">Reserve</a>
+    <a href="#" id="themeBtn">Dark mode</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Fresh pasta. Warm welcome.</h1>
+  <p>Family recipes, served the way we like them.</p>
+  <a class="btn" href="#reserve">Book a table</a>
+</div>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <div class="filters">
+    <button class="active" onclick="filterMenu('all', this)">All</button>
+    <button onclick="filterMenu('starter', this)">Starters</button>
+    <button onclick="filterMenu('main', this)">Mains</button>
+    <button onclick="filterMenu('dessert', this)">Desserts</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <div class="about">
+    <div class="pic">🍝</div>
+    <div class="words">
+      <p>Lorem ipsum dolor sit amet, we have been cooking since 1998 and we still make our pasta by hand every morning. Replace this text with your own story.</p>
+      <p>Everything on the menu is made with local ingredients whenever we can get them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <h2>Reserve a Table</h2>
+  <form id="resForm">
+    <label>Name <input type="text" id="name"></label>
+    <label>Date <input type="date" id="date"></label>
+    <label>Guests
+      <select id="guests">
+        <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6+</option>
+      </select>
+    </label>
+    <button type="submit">Reserve</button>
+    <div id="msg"></div>
+  </form>
+</section>
+
+<footer>
+  <p>12 Main Street, Your City</p>
+  <p>Tue - Sun: 12pm to 10pm &nbsp; | &nbsp; Closed Mondays</p>
+  <p>Phone: +91 98765 43210</p>
+  <p>© 2026 Harsha's restaurant template</p>
+</footer>
+
+<script>
+// menu data - edit this to change the dishes
+var dishes = [
+  { name: "Bruschetta", type: "starter", icon: "🍅", desc: "Toasted bread, tomato, basil, olive oil.", price: 7 },
+  { name: "Garlic Bread", type: "starter", icon: "🥖", desc: "Warm and buttery.", price: 5 },
+  { name: "Caprese Salad", type: "starter", icon: "🥗", desc: "Mozzarella, tomato and basil.", price: 8 },
+  { name: "Spaghetti Carbonara", type: "main", icon: "🍝", desc: "Egg, cheese, pepper and crispy pancetta.", price: 15 },
+  { name: "Margherita Pizza", type: "main", icon: "🍕", desc: "Classic tomato and mozzarella.", price: 13 },
+  { name: "Lasagna", type: "main", icon: "🧀", desc: "Layers of pasta, beef ragu and cheese.", price: 16 },
+  { name: "Tiramisu", type: "dessert", icon: "🍰", desc: "Coffee soaked sponge with mascarpone.", price: 7 },
+  { name: "Gelato", type: "dessert", icon: "🍨", desc: "Ask your waiter for todays flavours.", price: 5 }
+];
+
+function showMenu(list) {
+  var html = "";
+  for (var i = 0; i < list.length; i++) {
+    html += '<div class="dish">' +
+      '<div class="icon">' + list[i].icon + '</div>' +
+      '<h3>' + list[i].name + '</h3>' +
+      '<p>' + list[i].desc + '</p>' +
+      '<span class="price">$' + list[i].price + '</span>' +
+      '</div>';
+  }
+  document.getElementById("menuGrid").innerHTML = html;
+}
+
+function filterMenu(type, btn) {
+  var buttons = document.querySelectorAll(".filters button");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  btn.classList.add("active");
+
+  if (type == "all") {
+    showMenu(dishes);
+  } else {
+    var result = [];
+    for (var j = 0; j < dishes.length; j++) {
+      if (dishes[j].type == type) result.push(dishes[j]);
+    }
+    showMenu(result);
+  }
+}
+
+// reservation form
+document.getElementById("resForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  var name = document.getElementById("name").value;
+  var date = document.getElementById("date").value;
+  var guests = document.getElementById("guests").value;
+  var msg = document.getElementById("msg");
+
+  if (name == "" || date == "") {
+    msg.style.color = "red";
+    msg.innerHTML = "Please fill in all the fields";
+    return;
+  }
+  msg.style.color = "green";
+  msg.innerHTML = "Thanks " + name + "! Table for " + guests + " on " + date + " is requested.";
+  // TODO: actually send this somewhere
+});
+
+// dark mode button
+var dark = false;
+document.getElementById("themeBtn").addEventListener("click", function(e) {
+  e.preventDefault();
+  dark = !dark;
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  this.innerHTML = dark ? "Light mode" : "Dark mode";
+});
+
+showMenu(dishes);
+</script>
+</body>
+</html>
